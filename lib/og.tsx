@@ -4,8 +4,19 @@ import { join } from "node:path";
 export const OG_SIZE = { width: 1200, height: 630 };
 
 export async function ogAssets() {
-  const font = await readFile(join(process.cwd(), "assets/rugis.ttf"));
-  return { font };
+  const [font, medium, bold] = await Promise.all([
+    readFile(join(process.cwd(), "assets/rugis.ttf")),
+    readFile(join(process.cwd(), "assets/Satoshi-Medium.ttf")),
+    readFile(join(process.cwd(), "assets/Satoshi-Bold.ttf")),
+  ]);
+  return {
+    font,
+    fonts: [
+      { name: "Rugis", data: font, style: "normal" as const, weight: 400 as const },
+      { name: "Satoshi", data: medium, style: "normal" as const, weight: 500 as const },
+      { name: "Satoshi", data: bold, style: "normal" as const, weight: 700 as const },
+    ],
+  };
 }
 
 export async function imageData(publicPath: string) {

@@ -6,7 +6,7 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default async function Image() {
-  const { font } = await ogAssets();
+  const { fonts } = await ogAssets();
   const [a, b, c] = await Promise.all([imageData("images/heritage.jpg"), imageData("images/la-danseuse.jpg"), imageData("images/silence-blanc.jpg")]);
   return new ImageResponse(
     (
@@ -16,7 +16,7 @@ export default async function Image() {
             CASE D&apos;ART
             <div style={{ width: 10, height: 10, borderRadius: 10, background: "#4F6BFF" }} />
           </div>
-          <div style={{ display: "flex", fontSize: 20, color: "#6B6B68", fontFamily: "sans-serif", letterSpacing: 3 }}>MAISON D&apos;ART · PIÈCES UNIQUES</div>
+          <div style={{ display: "flex", fontSize: 20, color: "#6B6B68", fontFamily: "Satoshi", letterSpacing: 3 }}>MAISON D&apos;ART · PIÈCES UNIQUES</div>
         </div>
         <div style={{ display: "flex", fontSize: 76, lineHeight: 1.05, color: "#0E0E0E", marginTop: 34, maxWidth: 1000 }}>Des œuvres uniques qui se racontent</div>
         <div style={{ display: "flex", gap: 16, marginTop: "auto", height: 250 }}>
@@ -34,6 +34,6 @@ export default async function Image() {
         </div>
       </div>
     ),
-    { ...size, fonts: [{ name: "Rugis", data: font, style: "normal", weight: 400 }] },
+    { ...size, fonts },
   );
 }

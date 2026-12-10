@@ -15,6 +15,15 @@ const rugis = localFont({
   weight: "400",
 });
 
+const satoshi = localFont({
+  src: [
+    { path: "./fonts/Satoshi-Variable.woff2", weight: "300 900", style: "normal" },
+    { path: "./fonts/Satoshi-VariableItalic.woff2", weight: "300 900", style: "italic" },
+  ],
+  variable: "--font-satoshi",
+  display: "swap",
+});
+
 const description =
   "Case d'art, maison d'art à Paris : peintures, sculptures, photographies, textiles et céramiques. Des pièces uniques, à l'authenticité garantie, à acquérir sur demande et livrées dans 40 pays.";
 
@@ -81,12 +90,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const store = await cookies();
   const locale: Locale = store.get("locale")?.value === "en" ? "en" : "fr";
   return (
-    <html lang={locale} className={rugis.variable}>
+    <html lang={locale} className={`${rugis.variable} ${satoshi.variable}`}>
       <head>
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body className="min-h-screen bg-paper text-ink">
