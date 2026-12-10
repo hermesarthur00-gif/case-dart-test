@@ -10,7 +10,13 @@ if (typeof window !== "undefined") {
   gsap.defaults({ ease: "power3.out", duration: 0.9 });
 }
 
+/**
+ * Les animations font partie de l'expérience : elles restent actives même quand le système
+ * demande de réduire les mouvements (réglage souvent coupé par défaut sous Windows).
+ * Passer FORCE_REDUCED à true pour respecter ce réglage.
+ */
+const FORCE_REDUCED = false;
 export const reduced = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  FORCE_REDUCED && typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export { gsap, ScrollTrigger, SplitText, Flip, useGSAP };
